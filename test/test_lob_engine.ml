@@ -1,7 +1,7 @@
-open Lob_engine.Types
-open Lob_engine.Book
-open Lob_engine.Analytics
-open Lob_engine.Sim
+open Lob_book.Types
+open Lob_book.Book
+open Lob_analytics.Analytics
+open Lob_sim.Sim
 
 let assert_true msg cond =
   if not cond then failwith ("FAIL: " ^ msg)

@@ -1,6 +1,6 @@
-open Types
-open Book
-open Analytics
+open Lob_book.Types
+open Lob_book.Book
+open Lob_analytics.Analytics
 
 type sim_config = {
   seed : int;

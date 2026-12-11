@@ -1,0 +1,3 @@
+(library
+ (name lob_sim)
+ (libraries lob_book lob_analytics))

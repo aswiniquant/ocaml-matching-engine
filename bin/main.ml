@@ -1,4 +1,7 @@
-open Lob_engine.Sim
+open Lob_book.Types
+open Lob_book.Book
+open Lob_analytics.Analytics
+open Lob_sim.Sim
 
 let run_benchmark (num_events : int) : unit =
   let cfg = default_config ~seed:42 ~num_events () in

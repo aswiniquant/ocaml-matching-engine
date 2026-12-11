@@ -1,3 +1,4 @@
+open Lob_book
 open Types
 open Book
 
