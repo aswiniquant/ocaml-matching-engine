@@ -22,13 +22,13 @@ ocaml-matching-engine
 
 ## Module Responsibilities
 
-* ### book/ (Lob_book):
+* **`book/(Lob_book)`**:
        Exposes an abstract book type backed by IntMap price levels, FIFO order queues per level, and an order_id lookup map. Supports Limit (GTC, IOC, FOK) and Market orders, size-reduction FIFO preservation vs. priority reset on price/size increases, typed result errors, and structural check_invariants.
 
-* ### analytics/ (Lob_analytics):
+* analytics/ (Lob_analytics):
         Provides read-only microstructure and execution metrics over Book—bid-ask spread, mid-price, volume-weighted microprice, order-book imbalance, cumulative depth, non-mutating walk-the-book execution previews (VWAP and worst fill), trade VWAP, and slippage in basis points (bps).
 
-* ### sim/ (Lob_sim): 
+* sim/ (Lob_sim): 
        Uses a pure functional seeded Linear Congruential Generator (LCG) to drive reproducible sequences of passive quotes, aggressive orders, cancellations, and modifications while tracking fills, volume, order-to-trade ratio (OTR), and book invariants.
 
 * ### test/: 
