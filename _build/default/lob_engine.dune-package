@@ -1,4 +1,0 @@
-(lang dune 3.24)
-(name lob_engine)
-(sections (lib .) (bin ../../bin) (doc ../../doc/lob_engine))
-(files (lib (META dune-package opam)) (bin (lob_engine)) (doc (README.md)))
