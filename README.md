@@ -44,14 +44,12 @@ dune exec lob_engine
 
 ## Sample Benchmark Output
 
-```markdown
 | Scale (Events) | Time (s) | Throughput (events/s) | Trades | OTR | Spread | Mid | Invariants |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 500 | 0.0030 | 169,319 | 137 | 3.43 | 3.19 | 10007.00 | true |
 | 2,000 | 0.0124 | 161,121 | 556 | 3.36 | 2.39 | 10007.50 | true |
 | 10,000 | 0.0588 | 170,204 | 2,953 | 3.14 | 2.22 | 10008.50 | true |
 | 50,000 | 0.6930 | 72,154 | 15,329 | 3.01 | 2.17 | 10012.00 | true |
-```
 
 ---
 
