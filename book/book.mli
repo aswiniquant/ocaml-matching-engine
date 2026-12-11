@@ -41,3 +41,6 @@ val modify_order :
   price ->
   qty ->
   (book * trade list, book_error) result
+
+val bid_levels : book -> price_level list
+val ask_levels : book -> price_level list

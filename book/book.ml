@@ -470,3 +470,9 @@ let modify_order
                 qty = new_qty;
               } in
               submit_order ~verify_invariants without_old replacement
+
+let bid_levels (b : book) : price_level list =
+  IntMap.fold (fun _ lvl acc -> lvl :: acc) b.bids []
+
+let ask_levels (b : book) : price_level list =
+  List.rev (IntMap.fold (fun _ lvl acc -> lvl :: acc) b.asks [])
