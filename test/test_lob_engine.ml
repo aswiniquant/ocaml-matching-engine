@@ -124,4 +124,13 @@ let () =
   assert_true "post-modify invariants hold"
     (Result.is_ok (check_invariants bk10));
 
+  (* 10. Multi-seed invariant check across simulated order-flow sequences *)
+  let seeds = [7; 42; 1337; 9001] in
+  List.iter
+    (fun s ->
+      let c = default_config ~seed:s ~num_events:1_500 () in
+      let _, _, r = run_simulation c in
+      assert_true (Printf.sprintf "multi-seed invariants hold (seed %d)" s) r.invariants_ok)
+    seeds;
+
   print_endline "All LOB Engine, Analytics, and Simulator tests passed!"
