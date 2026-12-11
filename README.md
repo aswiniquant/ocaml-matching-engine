@@ -6,15 +6,18 @@ An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow
 
 The codebase is organized into separate libraries and test/executable targets so core matching, analytics, and simulation stay decoupled:
 
-```text
-ocaml-matching-engine/
-├── book/           # Lob_book: abstract book, integer-tick IntMap + FIFO queues, matching, invariants
-├── analytics/      # Lob_analytics: spread, mid, microprice, imbalance, depth, VWAP & slippage
-├── sim/            # Lob_sim: seeded deterministic LCG event simulation & OTR/telemetry summary
-├── test/           # Automated test suite executed via `dune runtest`
-├── bin/            # `lob_engine` executable for simulation and throughput benchmarking
-└── dune-project
-```
+```mermaid
+flowchart LR
+    SIM["Lob_sim<br/>Seeded LCG Event Stream"] --> BOOK["Lob_book<br/>Abstract Book, IntMap + FIFO"]
+    BOOK --> ANA["Lob_analytics<br/>Spread, Microprice, Depth, VWAP"]
+    BOOK --> BIN["bin/main.ml<br/>Multi-Scale Benchmark CLI"]
+    SIM --> BIN
+    ANA --> BIN
+    BOOK --> TEST["test/test_lob_engine.ml<br/>Unit, Edge-Case & Multi-Seed Tests"]
+    ANA --> TEST
+    SIM --> TEST
+```   
+    
 ---
 
 ## Module Responsibilities
@@ -41,13 +44,13 @@ dune exec lob_engine
 
 ## Sample Benchmark Output
 
-``` bash 
-### === OCaml-LOB-Engine (Price-Indexed IntMap + FIFO Queues): Multi-Scale Benchmark ===
-
-Scale=   500 | Time=0.0030s | Throughput= 169319 events/s | Trades=   137 | OTR=3.43 | Spread=3.19 | Mid=10007.00 | Invariants=true
-Scale=  2000 | Time=0.0124s | Throughput= 161121 events/s | Trades=   556 | OTR=3.36 | Spread=2.39 | Mid=10007.50 | Invariants=true
-Scale= 10000 | Time=0.0588s | Throughput= 170204 events/s | Trades=  2953 | OTR=3.14 | Spread=2.22 | Mid=10008.50 | Invariants=true
-Scale= 50000 | Time=0.6930s | Throughput=  72154 events/s | Trades=15329 | OTR=3.01 | Spread=2.17 | Mid=10012.00 | Invariants=true
+```markdown
+| Scale (Events) | Time (s) | Throughput (events/s) | Trades | OTR | Spread | Mid | Invariants |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 500 | 0.0030 | 169,319 | 137 | 3.43 | 3.19 | 10007.00 | true |
+| 2,000 | 0.0124 | 161,121 | 556 | 3.36 | 2.39 | 10007.50 | true |
+| 10,000 | 0.0588 | 170,204 | 2,953 | 3.14 | 2.22 | 10008.50 | true |
+| 50,000 | 0.6930 | 72,154 | 15,329 | 3.01 | 2.17 | 10012.00 | true |
 ```
 
 ---
