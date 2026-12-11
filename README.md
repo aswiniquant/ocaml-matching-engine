@@ -27,3 +27,9 @@ dune build
 dune runtest
 dune exec lob_engine
 
+
+## Key Mechanisms & Verification
+
+* **Data Structures & Complexity:** Price levels are stored in balanced binary search trees (`IntMap`) with FIFO order queues per level and an order-ID index map, giving $O(\log P)$ price-level access and $O(\log M)$ order lookup/cancellation instead of flat-list scans.
+* **Order & Cancel/Replace Semantics:** Supports `Limit` (`GTC`, `IOC`, `FOK`) and `Market` orders with typed `result` errors; reducing size on an existing order preserves queue priority, while increasing size or changing price resets priority.
+* **Invariants & Determinism:** `check_invariants` validates book consistency, while a pure functional LCG PRNG in `Lob_sim` makes simulations reproducible from a fixed seed and tracks order-to-trade ratio (`OTR`) and telemetry.
