@@ -50,15 +50,12 @@ dune exec lob_engine
 
 ### === OCaml-LOB-Engine (Price-Indexed IntMap + FIFO Queues): Multi-Scale Benchmark ===
 
----
+``` bash 
 Scale=   500 | Time=0.0030s | Throughput= 169319 events/s | Trades=   137 | OTR=3.43 | Spread=3.19 | Mid=10007.00 | Invariants=true
----
 Scale=  2000 | Time=0.0124s | Throughput= 161121 events/s | Trades=   556 | OTR=3.36 | Spread=2.39 | Mid=10007.50 | Invariants=true
----
 Scale= 10000 | Time=0.0588s | Throughput= 170204 events/s | Trades=  2953 | OTR=3.14 | Spread=2.22 | Mid=10008.50 | Invariants=true
----
 Scale= 50000 | Time=0.6930s | Throughput=  72154 events/s | Trades=15329 | OTR=3.01 | Spread=2.17 | Mid=10012.00 | Invariants=true
----
+```
 
 ---
 
