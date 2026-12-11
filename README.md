@@ -64,6 +64,6 @@ Scale= 50000 | Time=0.6930s | Throughput=  72154 events/s | Trades=15329 | OTR=3
 * ### Order & Cancel/Replace Semantics: 
                Enforces GTC, IOC, and FOK rules plus Market fills with typed result errors; reducing quantity in place preserves FIFO priority, whereas changing price or increasing quantity resets priority.
 
-* ### Invariants & Determinism: 
+* **### Invariants & Determinism:** 
               check_invariants checks structural book consistency, while a pure functional LCG PRNG in Lob_sim guarantees bit-for-bit deterministic replay from any seed.
 
