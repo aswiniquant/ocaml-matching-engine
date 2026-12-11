@@ -7,13 +7,14 @@ An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow
 The codebase is organized into separate libraries and test/executable targets so core matching, analytics, and simulation stay decoupled:
 
 ```text
-ocaml-matching-engine/
+ocaml-matching-engine
 ├── book/           # Lob_book: abstract book, integer-tick IntMap + FIFO queues, matching, invariants
 ├── analytics/      # Lob_analytics: spread, mid, microprice, imbalance, depth, VWAP & slippage
 ├── sim/            # Lob_sim: seeded deterministic LCG event simulation & OTR/telemetry summary
 ├── test/           # Automated test suite executed via `dune runtest`
 ├── bin/            # `lob_engine` executable for simulation and throughput benchmarking
 └── dune-project
+```
 
 Module Responsibilities
 
