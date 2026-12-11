@@ -14,6 +14,5 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-version: "5.2.x"
-          dune-version: "3.16.x"
       - run: opam exec -- dune build
       - run: opam exec -- dune runtest

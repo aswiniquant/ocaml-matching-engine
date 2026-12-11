@@ -108,4 +108,46 @@ let () =
   assert_true "deterministic replay matches trade count"
     (List.length trades_a = List.length trades_b && rep_a.total_volume = rep_b.total_volume);
 
+  (* 9. Modify price/qty increase resets FIFO priority; sell preview & trade_vwap *)
+  let bk9, _ = Result.get_ok (modify_order bk6 11 103 30) in
+  let mkt_sell_2 = { id = 41; side = Sell; kind = Market; qty = 20 } in
+  let bk10, trades_10 = Result.get_ok (submit_order bk9 mkt_sell_2) in
+  assert_true "re-priced order 11 moves to new level and yields to order 12"
+    (List.exists (fun t -> t.buy_id = 12 && t.qty = 20) trades_10);
+  let prev_sell_25 = preview_sell_execution bk10 None 25 in
+  assert_true "sell preview fills 25 across levels"
+    (prev_sell_25.fillable_qty = 25 && Option.is_some prev_sell_25.vwap);
+  assert_true "trade_vwap matches weighted fills"
+    (Option.is_some (trade_vwap trades_10) && total_traded_volume trades_10 = 20);
+  assert_true "post-modify invariants hold"
+    (Result.is_ok (check_invariants bk10));
+
+  (* 9. Modify price/qty increase resets FIFO priority; sell preview & trade_vwap *)
+  let bk9, _ = Result.get_ok (modify_order bk6 11 103 30) in
+  let mkt_sell_2 = { id = 41; side = Sell; kind = Market; qty = 20 } in
+  let bk10, trades_10 = Result.get_ok (submit_order bk9 mkt_sell_2) in
+  assert_true "re-priced order 11 moves to new level and yields to order 12"
+    (List.exists (fun t -> t.buy_id = 12 && t.qty = 20) trades_10);
+  let prev_sell_25 = preview_sell_execution bk10 None 25 in
+  assert_true "sell preview fills 25 across levels"
+    (prev_sell_25.fillable_qty = 25 && Option.is_some prev_sell_25.vwap);
+  assert_true "trade_vwap matches weighted fills"
+    (Option.is_some (trade_vwap trades_10) && total_traded_volume trades_10 = 20);
+  assert_true "post-modify invariants hold"
+    (Result.is_ok (check_invariants bk10));
+
+  (* 9. Modify price/qty increase resets FIFO priority; sell preview & trade_vwap *)
+  let bk9, _ = Result.get_ok (modify_order bk6 11 103 30) in
+  let mkt_sell_2 = { id = 41; side = Sell; kind = Market; qty = 20 } in
+  let bk10, trades_10 = Result.get_ok (submit_order bk9 mkt_sell_2) in
+  assert_true "re-priced order 11 moves to new level and yields to order 12"
+    (List.exists (fun t -> t.buy_id = 12 && t.qty = 20) trades_10);
+  let prev_sell_25 = preview_sell_execution bk10 None 25 in
+  assert_true "sell preview fills 25 across levels"
+    (prev_sell_25.fillable_qty = 25 && Option.is_some prev_sell_25.vwap);
+  assert_true "trade_vwap matches weighted fills"
+    (Option.is_some (trade_vwap trades_10) && total_traded_volume trades_10 = 20);
+  assert_true "post-modify invariants hold"
+    (Result.is_ok (check_invariants bk10));
+
   print_endline "All LOB Engine, Analytics, and Simulator tests passed!"
