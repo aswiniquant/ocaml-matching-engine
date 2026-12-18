@@ -1,3 +1,21 @@
+![Deterministic Book Latency Profile](docs/assets/matching_engine_latency.png)
+
+| Guarantee | Mechanism | Verification |
+| --- | --- | --- |
+| Price-Time Priority | FIFO queues per price level | Deterministic replay tests |
+| Order Types | Limit, Market, IOC, FOK, Cancel | Invariant & edge-case suite |
+| Zero-Mutation Core | Pure ADTs & explicit state transitions | `dune runtest` |
+
+<details>
+<summary>CLI &amp; verification snapshot</summary>
+
+```text
+$ opam exec -- dune runtest
+$ opam exec -- dune build @all
+```
+
+</details>
+
 [![CI](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml)
 
 
