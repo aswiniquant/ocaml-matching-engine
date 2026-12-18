@@ -1,3 +1,12 @@
+[![CI](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml)
+
+
+# `ocaml-matching-engine`
+
+An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow simulator, and market microstructure analytics library written in OCaml and built with Dune.
+
+---
+
 ![Deterministic Book Latency Profile](docs/assets/matching_engine_latency.png)
 
 | Guarantee | Mechanism | Verification |
@@ -15,13 +24,6 @@ $ opam exec -- dune build @all
 ```
 
 </details>
-
-[![CI](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aswiniquant/ocaml-matching-engine/actions/workflows/ci.yml)
-
-
-# `ocaml-matching-engine`
-
-An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow simulator, and market microstructure analytics library written in OCaml and built with Dune.
 
 ---
 
