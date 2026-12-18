@@ -2,6 +2,8 @@
 
 An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow simulator, and market microstructure analytics library written in OCaml and built with Dune.
 
+---
+
 ## Architecture
 
 The codebase is organized into separate libraries and test/executable targets so core matching, analytics, and simulation stay decoupled:
@@ -69,3 +71,6 @@ dune exec lob_engine
 ## Scope & Status
 
 This repository is a self-contained reference implementation of an event-driven Limit Order Book engine, microstructure analytics library, and deterministic order-flow simulator in OCaml. It is intentionally scoped to core matching correctness, read-only market analytics, and reproducible simulation rather than live exchange connectivity or external persistence.
+
+---
+
