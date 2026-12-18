@@ -1,4 +1,4 @@
-# ocaml-matching-engine
+# `ocaml-matching-engine`
 
 An event-driven Limit Order Book (LOB) matching engine, deterministic order-flow simulator, and market microstructure analytics library written in OCaml and built with Dune.
 
